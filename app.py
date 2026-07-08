@@ -189,14 +189,16 @@ net = income - spend
 ndays = max((spend_rows["date"].max() - spend_rows["date"].min()).days + 1, 1) if len(spend_rows) else 1
 top_cat = (spend_rows.groupby("category")["amount"].sum().idxmax() if len(spend_rows) else "—")
 
-k1, k2, k3, k4, k5, k6, k7 = st.columns(7)
+k1, k2, k3 = st.columns(3)
 k1.metric("Total spend", f"₹{spend:,.0f}")
 k2.metric("Total income*", f"₹{income:,.0f}")
 k3.metric("Total investments", f"₹{invest:,.0f}")
-k4.metric("Net (income − spend)", f"₹{net:,.0f}")
-k5.metric("Avg spend / day", f"₹{spend / ndays:,.0f}")
-k6.metric("Top category", top_cat)
-k7.metric("Transactions", f"{len(df):,}")
+
+k4, k5, k6 = st.columns(3)
+#k4.metric("Net (income − spend)", f"₹{net:,.0f}")
+k4.metric("Avg spend / day", f"₹{spend / ndays:,.0f}")
+k5.metric("Top category", top_cat)
+k6.metric("Transactions", f"{len(df):,}")
 st.caption("\\*Income never counts transfers between your own accounts or credit-card bill "
            "payments. Total investments is always shown, even when excluded from spend. "
            + (f"Excluding from totals: {', '.join(excluded)}. " if excluded else "")
